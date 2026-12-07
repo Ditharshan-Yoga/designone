@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Grotta Pizzeria | Wood-Fired Artisanal Pizza</title>
+
+  <!-- Google Fonts: Playfair Display (script/serif elegance), Great Vibes (script logo), Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          colors: {
+            grotta: {
+              ivory: '#FDFBF7',
+              cream: '#F6EFE6',
+              burgundy: '#660A0D',
+              burgundyDark: '#470507',
+              burgundyLight: '#8B1216',
+              gold: '#D99B38',
+              goldBright: '#F2B84B',
+              ember: '#D9381E',
+              espresso: '#1E1614',
+              muted: '#5C4E4B',
+            }
+          },
+          boxShadow: {
+            'soft-xl': '0 22px 50px -12px rgba(102, 10, 13, 0.14)',
+            'gold-glow': '0 14px 34px -6px rgba(217, 155, 56, 0.35)',
+            'burgundy-glow': '0 16px 36px -8px rgba(102, 10, 13, 0.38)',
+            'card-3d': '0 25px 60px -15px rgba(30, 22, 20, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --burgundy: #660A0D;
+      --burgundy-light: #8B1216;
+      --gold: #D99B38;
+      --gold-bright: #F2B84B;
+      --ember: #D9381E;
+      --ivory: #FDFBF7;
+      --cream: #F6EFE6;
+      --espresso: #1E1614;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--espresso);
+      overflow-x: hidden;
+    }
+
+    /* Subtle warm wood-fired ambient mesh background */
+    .hero-ambient-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(217, 155, 56, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 86% 24%, rgba(102, 10, 13, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(217, 56, 30, 0.06) 0%, transparent 50%),
+        #FDFBF7;
+    }
+
+    /* 3D Perspective Stage */
+    .perspective-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .tilt-3d-target {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* 3D Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0px, 35px) rotate(0deg); }
+      50% { transform: translate3d(0, -12px, 45px) rotate(1.5deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0px, 40px) rotate(0deg); }
+      50% { transform: translate3d(0, 10px, 50px) rotate(-1.5deg); }
+    }
+
+    @keyframes spinPizzaSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes leafDrift {
+      0%, 100% { transform: translate3d(0, 0, 25px) rotate(-8deg); }
+      50% { transform: translate3d(8px, -16px, 35px) rotate(10deg); }
+    }
+
+    .animate-float-card {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-float-card-reverse {
+      animation: floatReverse 6.2s ease-in-out infinite;
+    }
+
+    .animate-pizza-spin {
+      animation: spinPizzaSlow 46s linear infinite;
+    }
+
+    .animate-pizza-spin:hover {
+      animation-play-state: paused;
+    }
+
+    .animate-leaf {
+      animation: leafDrift 7s ease-in-out infinite;
+    }
+
+    .animate-ember {
+      animation: emberPulse 3s ease-in-out infinite;
+    }
+
+    /* Slice interactive hover highlight */
+    .pizza-slice-group {
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      transform-origin: 250px 250px;
+    }
+
+    .pizza-slice-group:hover {
+      filter: drop-shadow(0 12px 18px rgba(102, 10, 13, 0.45)) brightness(1.05);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8B1216;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #660A0D;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphic Light Card */
+    .glass-light {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(217, 155, 56, 0.28);
+    }
+
+    /* Metallic Gold Text Gradient */
+    .text-brand-gradient {
+      background: linear-gradient(135deg, #660A0D 0%, #A3161B 48%, #D99B38 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 3D Button Depth */
+    .btn-grotta-primary {
+      background: linear-gradient(135deg, #660A0D 0%, #8B1216 65%, #A61C20 100%);
+      box-shadow: 0 10px 24px -6px rgba(102, 10, 13, 0.45), inset 0 1px 0 rgba(242, 184, 75, 0.35);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-grotta-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 32px -6px rgba(102, 10, 13, 0.55), inset 0 1px 0 rgba(242, 184, 75, 0.55);
+    }
+    .btn-grotta-primary:active {
+      transform: translateY(0px) scale(0.99);
+    }
+  </style>
+</head>
+<body class="hero-ambient-bg antialiased selection:bg-grotta-burgundy selection:text-white">
+
+  <!-- =========================================================
+       STICKY LIGHT HEADER / NAVIGATION BAR
+  ========================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-[#FDFBF7]/92 backdrop-blur-md border-b border-grotta-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+
+        <!-- EXACT UPLOADED BRAND LOGO (Untitled design-1.webp) -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0" aria-label="La Grotta Pizzeria Home">
+          <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden ring-2 ring-grotta-gold shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3 bg-grotta-burgundy">
+            <img
+              src="Untitled design-1.webp"
+              onerror="this.src='https://placehold.co/200x200/660A0D/F2B84B?text=La+Grotta'"
+              alt="La Grotta Pizzeria Logo"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="hidden sm:flex flex-col">
+            <span class="font-serif font-extrabold text-xl tracking-tight text-grotta-burgundy leading-none">LA GROTTA</span>
+            <span class="text-[11px] font-bold tracking-[0.26em] text-grotta-gold uppercase mt-1">Wood-Fired Pizzeria</span>
+          </div>
+        </a>
+
+        <!-- MAIN NAVIGATION LINKS (Home, Category, Products, Contacts) -->
+        <nav class="hidden md:flex items-center gap-8 lg:gap-10" aria-label="Primary Navigation">
+          <a href="#home" data-nav="home" class="nav-link relative py-2 text-sm font-bold text-grotta-burgundy transition-colors">
+            Home
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-0.5 bg-grotta-gold rounded-full transition-all duration-300"></span>
+          </a>
+          <a href="#category" data-nav="category" class="nav-link relative py-2 text-sm font-semibold text-grotta-espresso/80 hover:text-grotta-burgundy transition-colors">
+            Category
+            <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-grotta-gold rounded-full transition-all duration-300"></span>
+          </a>
+          <a href="#products" data-nav="products" class="nav-link relative py-2 text-sm font-semibold text-grotta-espresso/80 hover:text-grotta-burgundy transition-colors">
+            Products
+            <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-grotta-gold rounded-full transition-all duration-300"></span>
+          </a>
+          <a href="#contacts" data-nav="contacts" class="nav-link relative py-2 text-sm font-semibold text-grotta-espresso/80 hover:text-grotta-burgundy transition-colors">
+            Contacts
+            <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-grotta-gold rounded-full transition-all duration-300"></span>
+          </a>
+        </nav>
+
+        <!-- RIGHT UTILITIES: Search Pill, Cart Drawer Toggle, CTA Button -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Pill Search Input -->
+          <div class="hidden lg:flex items-center bg-white border border-grotta-gold/30 rounded-full px-4 py-2 shadow-sm focus-within:border-grotta-burgundy focus-within:ring-2 focus-within:ring-grotta-burgundy/10 transition-all w-48 xl:w-56">
+            <i class="fa-solid fa-magnifying-glass text-grotta-burgundy text-xs mr-2.5"></i>
+            <input
+              id="headerSearchInput"
+              type="text"
+              placeholder="Search wood-fired..."
+              class="bg-transparent text-xs font-medium text-grotta-espresso placeholder-grotta-muted/60 focus:outline-none w-full"
+            />
+          </div>
+
+          <!-- Cart Trigger Button -->
+          <button
+            id="cartToggleBtn"
+            type="button"
+            aria-label="Open Cart"
+            class="relative p-3 rounded-full bg-white border border-grotta-gold/35 text-grotta-burgundy hover:bg-grotta-cream transition-all shadow-sm hover:shadow-md"
+          >
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-grotta-ember text-white text-[11px] font-extrabold flex items-center justify-center shadow">
+              2
+            </span>
+          </button>
+
+          <!-- Primary CTA Button -->
+          <a
+            href="#products"
+            class="btn-grotta-primary hidden sm:inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-extrabold uppercase tracking-wider text-white border border-grotta-gold/40"
+          >
+            <span>Order Online</span>
+            <i class="fa-solid fa-fire-flame-curved text-grotta-goldBright"></i>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle Mobile Menu"
+            class="md:hidden p-3 rounded-xl bg-white border border-grotta-gold/30 text-grotta-burgundy"
+          >
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-b border-grotta-gold/25 px-6 py-5 space-y-3 shadow-lg">
+      <a href="#home" class="mobile-nav-link block py-2.5 text-base font-bold text-grotta-burgundy">Home</a>
+      <a href="#category" class="mobile-nav-link block py-2.5 text-base font-semibold text-grotta-espresso">Category</a>
+      <a href="#products" class="mobile-nav-link block py-2.5 text-base font-semibold text-grotta-espresso">Products</a>
+      <a href="#contacts" class="mobile-nav-link block py-2.5 text-base font-semibold text-grotta-espresso">Contacts</a>
+      <div class="pt-2">
+        <a href="#products" class="btn-grotta-primary w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-white">
+          Order Wood-Fired Pizza
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION (#home) — REAL FOOD PHOTOGRAPHY + 3D STAGE
+  ========================================================== -->
+  <section id="home" class="relative pt-6 pb-16 md:pt-10 md:pb-24 overflow-hidden">
+
+    <!-- Floating Real Herb & Tomato Accents -->
+    <div class="pointer-events-none select-none hidden sm:block">
+      <!-- Left Floating Real Fresh Basil Leaf -->
+      <div class="animate-leaf absolute -left-4 top-1/2 w-24 h-24 rounded-full overflow-hidden shadow-lg border-2 border-white/80 opacity-95">
+        <img
+          src="https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&w=300&q=85"
+          onerror="this.src='https://placehold.co/200x200/2E7D32/FFFFFF?text=Basil'"
+          alt="Fresh Organic Basil"
+          class="w-full h-full object-cover scale-125"
+        />
+      </div>
+      <!-- Right Floating Real Cherry Tomatoes & Herbs -->
+      <div class="animate-leaf absolute -right-4 top-1/3 w-24 h-24 rounded-full overflow-hidden shadow-lg border-2 border-white/80 opacity-95" style="animation-delay: 1.8s;">
+        <img
+          src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=85"
+          onerror="this.src='https://placehold.co/200x200/D9381E/FFFFFF?text=Tomato'"
+          alt="Vine Cherry Tomatoes"
+          class="w-full h-full object-cover scale-110"
+        />
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- MAIN 2-COLUMN HERO GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- LEFT COLUMN: BOLD TYPOGRAPHY & CTAs -->
+        <div class="lg:col-span-5 text-center lg:text-left space-y-6">
+          <!-- Wood-Fired Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-grotta-cream border border-grotta-gold/40 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-grotta-ember animate-ping"></span>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-grotta-burgundy">Authentic 850°F Brick Oven</span>
+          </div>
+
+          <!-- Hero Display Heading -->
+          <h1 class="text-4xl sm:text-5xl xl:text-[3.65rem] font-extrabold text-grotta-espresso leading-[1.12] tracking-tight">
+            Everything <br class="hidden sm:inline" />
+            is better <br class="hidden sm:inline" />
+            with
+            <span class="inline-flex items-center gap-2.5 align-baseline">
+              <span class="font-serif italic font-black text-brand-gradient tracking-normal">PIZZA</span>
+              <!-- Real Photographic Mini Pizza Slice Badge -->
+              <span class="inline-block w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-grotta-gold shadow-md transform -rotate-12 hover:rotate-12 transition-transform duration-300 align-middle">
+                <img
+                  src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=85"
+                  onerror="this.src='https://placehold.co/150x150/660A0D/F2B84B?text=Pizza'"
+                  alt="Artisan Pizza Slice"
+                  class="w-full h-full object-cover"
+                />
+              </span>
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-grotta-muted max-w-md mx-auto lg:mx-0 leading-relaxed font-medium">
+            Our heart is baked in stone and fire, and our passion is sharing authentic Canadian-Italian wood-fired pizza crafted fresh to order.
+          </p>
+
+          <!-- Interactive Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#products"
+              class="btn-grotta-primary group inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-extrabold uppercase tracking-wider text-white border border-grotta-gold/50"
+            >
+              <span>Order Now</span>
+              <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                <i class="fa-solid fa-chevron-right text-[10px] text-grotta-goldBright"></i>
+              </span>
+            </a>
+
+            <button
+              id="spinHeroPizzaBtn"
+              type="button"
+              class="group inline-flex items-center gap-3 px-6 py-4 rounded-full text-sm font-bold text-grotta-burgundy bg-white hover:bg-grotta-cream border border-grotta-burgundy/20 shadow-sm transition-all"
+            >
+              <span>Rotate 3D Pie</span>
+              <span class="w-6 h-6 rounded-full border border-grotta-burgundy/30 flex items-center justify-center transition-transform duration-500 group-hover:rotate-180">
+                <i class="fa-solid fa-rotate text-[11px] text-grotta-burgundy"></i>
+              </span>
+            </button>
+          </div>
+
+          <!-- Interactive Signature Pie Switcher Pills -->
+          <div class="pt-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-grotta-muted mb-2.5">
+              Interactive 3D Oven Showcase — Select Signature Pie:
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2" id="heroFlavorPills">
+              <button data-pie="0" class="pie-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-grotta-burgundy text-white shadow transition-all">
+                La Grotta Special
+              </button>
+              <button data-pie="1" class="pie-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-grotta-espresso border border-grotta-gold/40 hover:border-grotta-burgundy transition-all">
+                Canadian Maple Bacon
+              </button>
+              <button data-pie="2" class="pie-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-grotta-espresso border border-grotta-gold/40 hover:border-grotta-burgundy transition-all">
+                Margherita Verace
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 3D INTERACTIVE REAL PIZZA & BURGUNDY ARCH BACKDROP -->
+        <div class="lg:col-span-7 relative flex items-center justify-center min-h-[430px] sm:min-h-[510px]">
+
+          <!-- Deep Burgundy Vertical Arch Backdrop -->
+          <div class="absolute right-0 sm:right-4 top-2 bottom-2 w-[64%] sm:w-[54%] bg-gradient-to-b from-[#7A0E12] via-[#660A0D] to-[#470507] rounded-tl-[110px] rounded-bl-[110px] rounded-tr-[32px] rounded-br-[32px] shadow-burgundy-glow border-l-4 border-grotta-gold/70 overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#F2B84B 1.2px, transparent 1.2px); background-size: 18px 18px;"></div>
+            <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-grotta-ember/30 blur-2xl animate-ember"></div>
+
+            <!-- Vertical "Follow Us" Social Rail -->
+            <div class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4 z-20">
+              <span class="text-[11px] font-bold tracking-[0.22em] text-grotta-goldBright uppercase [writing-mode:vertical-rl]">
+                Follow Us
+              </span>
+              <span class="w-px h-10 bg-grotta-gold/50"></span>
+              <a href="#contacts" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/15 hover:bg-grotta-gold text-white hover:text-grotta-burgundy flex items-center justify-center text-xs transition-all">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="#contacts" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/15 hover:bg-grotta-gold text-white hover:text-grotta-burgundy flex items-center justify-center text-xs transition-all">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="#contacts" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/15 hover:bg-grotta-gold text-white hover:text-grotta-burgundy flex items-center justify-center text-xs transition-all">
+                <i class="fa-brands fa-tiktok"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3D INTERACTIVE PERSPECTIVE CONTAINER -->
+          <div id="hero3DStage" class="perspective-stage relative w-full max-w-[560px] flex items-center justify-center py-6">
+            <div id="hero3DCard" class="tilt-3d-target relative w-[310px] h-[310px] sm:w-[410px] sm:h-[410px] flex items-center justify-center">
+
+              <!-- Soft 3D Ground Shadow Beneath Floating Pizza -->
+              <div class="absolute -bottom-5 w-[82%] h-12 rounded-full bg-grotta-burgundyDark/35 blur-xl transform scale-y-50"></div>
+
+              <!-- Wooden Serving Platter Ring Framing Real Wood-Fired Pizza Photo -->
+              <div class="relative w-full h-full rounded-full bg-gradient-to-br from-[#FFFDF9] via-[#F4E7D3] to-[#DEC29B] p-3 sm:p-4 shadow-card-3d border-2 border-grotta-gold/70 flex items-center justify-center">
+
+                <!-- Rotating Real High-Res Top-Down Wood-Fired Pizza -->
+                <div id="spinningPizzaWrapper" class="w-full h-full rounded-full overflow-hidden animate-pizza-spin shadow-inner ring-2 ring-grotta-burgundy/20">
+                  <img
+                    id="heroPizzaImg"
+                    src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=90"
+                    onerror="this.src='https://placehold.co/800x800/660A0D/F2B84B?text=La+Grotta+Wood-Fired+Pizza'"
+                    alt="La Grotta Wood-Fired Artisanal Pizza"
+                    class="w-full h-full object-cover scale-110 transition-all duration-500"
+                  />
+                </div>
+              </div>
+
+              <!-- FLOATING 3D CARD 1 (TOP-LEFT): FEATURED PIZZA CARD WITH REAL FOOD THUMBNAIL -->
+              <div
+                style="transform: translateZ(55px);"
+                class="animate-float-card glass-light absolute -top-4 -left-4 sm:-left-12 z-30 rounded-2xl p-3 sm:p-3.5 shadow-soft-xl flex items-center gap-3 max-w-[245px] sm:max-w-[270px]"
+              >
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden ring-2 ring-grotta-gold shrink-0 shadow-md bg-grotta-burgundy">
+                  <img
+                    id="heroFloatingThumb"
+                    src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=300&q=85"
+                    onerror="this.src='https://placehold.co/150x150/660A0D/F2B84B?text=Pizza'"
+                    alt="Selected Signature Pizza"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 id="heroFloatingTitle" class="text-xs sm:text-sm font-extrabold text-grotta-espresso truncate">
+                    La Grotta Special
+                  </h3>
+                  <div class="flex items-center gap-0.5 text-[10px] text-grotta-gold my-0.5">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span class="text-grotta-muted font-bold ml-1">4.9</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 mt-1">
+                    <span id="heroFloatingPrice" class="text-xs sm:text-sm font-extrabold text-grotta-burgundy">$18.99</span>
+                    <!-- Interactive Quantity Stepper -->
+                    <div class="inline-flex items-center bg-grotta-burgundy text-white rounded-full px-2 py-0.5 text-[11px] font-bold gap-2 shadow-sm">
+                      <button type="button" id="heroQtyMinus" class="hover:text-grotta-goldBright transition-colors">-</button>
+                      <span id="heroQtyVal">1</span>
+                      <button type="button" id="heroQtyPlus" class="hover:text-grotta-goldBright transition-colors">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FLOATING 3D CARD 2 (BOTTOM-CENTER): "OUR FOODIES" SOCIAL PROOF PILL -->
+              <div
+                style="transform: translateZ(60px);"
+                class="animate-float-card-reverse glass-light absolute -bottom-5 left-1/2 -translate-x-1/2 z-30 rounded-2xl px-4 py-2.5 shadow-soft-xl flex flex-col items-center whitespace-nowrap"
+              >
+                <span class="text-[11px] font-extrabold text-grotta-espresso mb-1.5">Our Foodies</span>
+                <div class="flex items-center -space-x-2">
+                  <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                    onerror="this.src='https://placehold.co/80x80/660A0D/F2B84B?text=A'"
+                    alt="Diner"
+                    class="w-7 h-7 rounded-full object-cover border-2 border-white"
+                  />
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                    onerror="this.src='https://placehold.co/80x80/D99B38/660A0D?text=M'"
+                    alt="Diner"
+                    class="w-7 h-7 rounded-full object-cover border-2 border-white"
+                  />
+                  <img
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                    onerror="this.src='https://placehold.co/80x80/8B1216/FFFFFF?text=S'"
+                    alt="Diner"
+                    class="w-7 h-7 rounded-full object-cover border-2 border-white"
+                  />
+                  <span class="w-7 h-7 rounded-full bg-grotta-burgundy text-grotta-goldBright text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow">
+                    20k+
+                  </span>
+                </div>
+              </div>
+
+              <!-- FLOATING 3D REFRESHING CITRUS DRINK CARD (BOTTOM-LEFT, MATCHING REFERENCE GLASS) -->
+              <div
+                style="transform: translateZ(48px);"
+                class="hidden sm:flex animate-float-card glass-light absolute bottom-3 -left-14 z-20 rounded-2xl p-2.5 shadow-lg items-center gap-2.5"
+              >
+                <div class="w-11 h-14 rounded-xl overflow-hidden shrink-0 border border-grotta-gold/30 shadow-xs">
+                  <img
+                    src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=240&q=85"
+                    onerror="this.src='https://placehold.co/120x160/D99B38/660A0D?text=Drink'"
+                    alt="Sicilian Blood Orange Spritzer"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="pr-1">
+                  <p class="text-[11px] font-extrabold text-grotta-espresso leading-tight">Sicilian Spritzer</p>
+                  <p class="text-[10px] font-bold text-grotta-burgundy mt-0.5">$5.49 &bull; Chilled</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =========================================================
+           HERO BOTTOM HIGHLIGHT BAR (4 STAT CARDS)
+      ========================================================== -->
+      <div class="mt-16 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Quote & Circular Arrow Button -->
+        <div class="lg:col-span-4 flex items-center justify-between lg:justify-start gap-4 text-left">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-grotta-espresso leading-snug max-w-xs">
+            The perfect lover is one who turns into a <span class="text-grotta-burgundy">pizza</span>
+          </h2>
+          <a
+            href="#category"
+            aria-label="Explore Categories"
+            class="w-11 h-11 rounded-full border border-grotta-burgundy/30 bg-white hover:bg-grotta-burgundy text-grotta-burgundy hover:text-white flex items-center justify-center shrink-0 transition-all shadow-sm hover:scale-105"
+          >
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- 4 Vibrant 3D Stat Cards Harmonized with La Grotta Logo Palette -->
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="tilt-card group rounded-2xl bg-gradient-to-br from-[#7A0E12] to-[#4F0608] p-5 text-center text-white shadow-burgundy-glow border border-grotta-gold/30 transition-transform duration-300 hover:-translate-y-1.5">
+            <p class="text-2xl sm:text-3xl font-extrabold text-grotta-goldBright tracking-tight">150+</p>
+            <p class="text-xs font-semibold text-white/90 mt-1">Wood-Fired Pizzas</p>
+          </div>
+
+          <div class="tilt-card group rounded-2xl bg-gradient-to-br from-[#2B1D1A] to-[#170F0D] p-5 text-center text-white shadow-soft-xl border border-grotta-gold/20 transition-transform duration-300 hover:-translate-y-1.5">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">80+</p>
+            <p class="text-xs font-semibold text-white/80 mt-1">Italian Classics</p>
+          </div>
+
+          <div class="tilt-card group rounded-2xl bg-gradient-to-br from-[#E2A53E] to-[#C2811E] p-5 text-center text-grotta-espresso shadow-gold-glow border border-white/40 transition-transform duration-300 hover:-translate-y-1.5">
+            <p class="text-2xl sm:text-3xl font-extrabold text-grotta-burgundyDark tracking-tight">120+</p>
+            <p class="text-xs font-bold text-grotta-espresso/90 mt-1">Canadian Specials</p>
+          </div>
+
+          <div class="tilt-card group rounded-2xl bg-gradient-to-br from-[#D9381E] to-[#A6210C] p-5 text-center text-white shadow-soft-xl border border-grotta-gold/30 transition-transform duration-300 hover:-translate-y-1.5">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">24/7</p>
+            <p class="text-xs font-semibold text-white/90 mt-1">Hot Oven Delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CATEGORY SECTION (#category) — REAL FOOD THUMBNAILS
+  ========================================================== -->
+  <section id="category" class="py-16 md:py-24 bg-white/80 border-y border-grotta-gold/20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-grotta-gold">Curated Specialties</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-extrabold text-grotta-espresso mt-2">
+            Explore Our <span class="text-grotta-burgundy">Categories</span>
+          </h2>
+        </div>
+        <p class="text-sm text-grotta-muted max-w-md">
+          Select a category below to filter our wood-fired stone oven menu, from traditional Neapolitan pies to Canadian maple favorites.
+        </p>
+      </div>
+
+      <!-- 4 Interactive 3D Category Cards with Real Food Photography -->
+      <div class="reveal-up grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Category 1 -->
+        <button
+          type="button"
+          data-category="wood-fired"
+          class="category-card group text-left rounded-3xl bg-grotta-ivory hover:bg-grotta-burgundy overflow-hidden border border-grotta-gold/30 shadow-sm hover:shadow-burgundy-glow transition-all duration-300 hover:-translate-y-2 flex flex-col"
+        >
+          <div class="relative h-40 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=85"
+              onerror="this.src='https://placehold.co/600x400/660A0D/F2B84B?text=Wood-Fired+Pizza'"
+              alt="Wood-Fired Classics"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-grotta-burgundy/90 text-grotta-goldBright text-[10px] font-extrabold uppercase tracking-wider">
+              850°F Stone Oven
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-grotta-espresso group-hover:text-white transition-colors">Wood-Fired Classics</h3>
+              <p class="text-xs text-grotta-muted group-hover:text-white/80 mt-2 leading-relaxed transition-colors">
+                72-hour fermented sourdough charred to perfection in our stone brick oven.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-grotta-burgundy group-hover:text-grotta-goldBright">
+              <span>View Wood-Fired Pizzas</span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </button>
+
+        <!-- Category 2 -->
+        <button
+          type="button"
+          data-category="canadian"
+          class="category-card group text-left rounded-3xl bg-grotta-ivory hover:bg-grotta-burgundy overflow-hidden border border-grotta-gold/30 shadow-sm hover:shadow-burgundy-glow transition-all duration-300 hover:-translate-y-2 flex flex-col"
+        >
+          <div class="relative h-40 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=85"
+              onerror="this.src='https://placehold.co/600x400/8B1216/F2B84B?text=Canadian+Signatures'"
+              alt="Canadian Signatures"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-grotta-ember/95 text-white text-[10px] font-extrabold uppercase tracking-wider">
+              Canadian Heritage
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-grotta-espresso group-hover:text-white transition-colors">Canadian Signatures</h3>
+              <p class="text-xs text-grotta-muted group-hover:text-white/80 mt-2 leading-relaxed transition-colors">
+                Smoked Montreal meats, aged Quebec cheddar, and pure maple-glazed crusts.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-grotta-burgundy group-hover:text-grotta-goldBright">
+              <span>View Canadian Pies</span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </button>
+
+        <!-- Category 3 -->
+        <button
+          type="button"
+          data-category="calzones"
+          class="category-card group text-left rounded-3xl bg-grotta-ivory hover:bg-grotta-burgundy overflow-hidden border border-grotta-gold/30 shadow-sm hover:shadow-burgundy-glow transition-all duration-300 hover:-translate-y-2 flex flex-col"
+        >
+          <div class="relative h-40 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1536964549204-cce9eab227bd?auto=format&fit=crop&w=600&q=85"
+              onerror="this.src='https://placehold.co/600x400/D99B38/660A0D?text=Stuffed+Calzones'"
+              alt="Stuffed Calzones"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-grotta-gold text-grotta-espresso text-[10px] font-extrabold uppercase tracking-wider">
+              Golden Folded
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-grotta-espresso group-hover:text-white transition-colors">Stuffed Calzones</h3>
+              <p class="text-xs text-grotta-muted group-hover:text-white/80 mt-2 leading-relaxed transition-colors">
+                Folded golden pockets bursting with whipped ricotta, basil, and San Marzano dip.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-grotta-burgundy group-hover:text-grotta-goldBright">
+              <span>View Calzones & Sides</span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </button>
+
+        <!-- Category 4 -->
+        <button
+          type="button"
+          data-category="drinks"
+          class="category-card group text-left rounded-3xl bg-grotta-ivory hover:bg-grotta-burgundy overflow-hidden border border-grotta-gold/30 shadow-sm hover:shadow-burgundy-glow transition-all duration-300 hover:-translate-y-2 flex flex-col"
+        >
+          <div class="relative h-40 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=85"
+              onerror="this.src='https://placehold.co/600x400/470507/F2B84B?text=Tiramisu+%26+Drinks'"
+              alt="Drinks and Tiramisu"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
+            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-grotta-burgundy/90 text-grotta-goldBright text-[10px] font-extrabold uppercase tracking-wider">
+              Dolci & Sodas
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-grotta-espresso group-hover:text-white transition-colors">Drinks & Tiramisu</h3>
+              <p class="text-xs text-grotta-muted group-hover:text-white/80 mt-2 leading-relaxed transition-colors">
+                Sparkling Sicilian blood orange sodas, espresso tiramisu, and cannoli.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-grotta-burgundy group-hover:text-grotta-goldBright">
+              <span>View Drinks & Sweets</span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRODUCTS SECTION (#products) — REAL PHOTOGRAPHY MENU CARDS
+  ========================================================== -->
+  <section id="products" class="py-16 md:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header & Filter Tabs -->
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-grotta-gold">850°F Brick Oven Menu</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-extrabold text-grotta-espresso mt-2">
+            Signature <span class="text-grotta-burgundy">Products</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2.5" id="productFilterTabs">
+          <button type="button" data-filter="all" class="filter-tab active px-5 py-2.5 rounded-full text-xs font-extrabold bg-grotta-burgundy text-white shadow-md transition-all">
+            All Menu
+          </button>
+          <button type="button" data-filter="wood-fired" class="filter-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-grotta-espresso border border-grotta-gold/35 hover:border-grotta-burgundy transition-all">
+            Wood-Fired Pizzas
+          </button>
+          <button type="button" data-filter="canadian" class="filter-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-grotta-espresso border border-grotta-gold/35 hover:border-grotta-burgundy transition-all">
+            Canadian Specials
+          </button>
+          <button type="button" data-filter="calzones" class="filter-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-grotta-espresso border border-grotta-gold/35 hover:border-grotta-burgundy transition-all">
+            Calzones
+          </button>
+          <button type="button" data-filter="drinks" class="filter-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-grotta-espresso border border-grotta-gold/35 hover:border-grotta-burgundy transition-all">
+            Drinks & Sweets
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic 3D Product Grid -->
+      <div id="productsGrid" class="reveal-up grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACTS & RESERVATION SECTION (#contacts)
+  ========================================================== -->
+  <section id="contacts" class="py-16 md:py-24 bg-white/85 border-t border-grotta-gold/25 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+
+        <!-- Left Info Card: Brick-Oven Burgundy & Gold -->
+        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#7A0E12] via-[#660A0D] to-[#470507] p-8 sm:p-10 text-white shadow-burgundy-glow border border-grotta-gold/40 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-grotta-gold/15 blur-2xl pointer-events-none"></div>
+
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-grotta-gold/20 border border-grotta-gold/40 text-grotta-goldBright text-[11px] font-extrabold uppercase tracking-widest mb-4">
+              Visit Our Brick Oven
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-extrabold leading-tight">
+              Get in Touch with <span class="text-grotta-goldBright italic">La Grotta</span>
+            </h2>
+            <p class="text-sm text-white/80 mt-3 leading-relaxed">
+              Craving authentic wood-fired pizza or planning a family gathering? Reserve a fireside table or call our oven hotline directly.
+            </p>
+
+            <div class="mt-8 space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-grotta-gold/30 flex items-center justify-center shrink-0 text-grotta-goldBright">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-grotta-goldBright">Pizzeria Address</h4>
+                  <p class="text-sm text-white/90 mt-0.5">248 Saint-Laurent Blvd, Montreal, QC H2X 2T5, Canada</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-grotta-gold/30 flex items-center justify-center shrink-0 text-grotta-goldBright">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-grotta-goldBright">Hotline & Takeout</h4>
+                  <p class="text-sm text-white/90 mt-0.5">+1 (514) 555-0194 &bull; order@lagrottapizzeria.ca</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-grotta-gold/30 flex items-center justify-center shrink-0 text-grotta-goldBright">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-grotta-goldBright">Oven Hours</h4>
+                  <p class="text-sm text-white/90 mt-0.5">Mon – Sun: 11:00 AM – 11:30 PM (Hot Delivery 24/7)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-white/15 flex items-center justify-between">
+            <span class="text-xs font-bold text-grotta-goldBright">Proudly Canadian-Italian</span>
+            <div class="flex items-center gap-2.5">
+              <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-grotta-gold text-white hover:text-grotta-burgundy flex items-center justify-center transition-all">
+                <i class="fa-brands fa-facebook-f text-xs"></i>
+              </a>
+              <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-grotta-gold text-white hover:text-grotta-burgundy flex items-center justify-center transition-all">
+                <i class="fa-brands fa-instagram text-xs"></i>
+              </a>
+              <a href="#home" aria-label="X Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-grotta-gold text-white hover:text-grotta-burgundy flex items-center justify-center transition-all">
+                <i class="fa-brands fa-x-twitter text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Reservation & Contact Form Card -->
+        <div class="lg:col-span-7 rounded-3xl bg-grotta-ivory p-8 sm:p-10 border border-grotta-gold/30 shadow-soft-xl">
+          <h3 class="text-2xl font-serif font-extrabold text-grotta-espresso">
+            Book a Fireside Table or Send a Note
+          </h3>
+          <p class="text-xs sm:text-sm text-grotta-muted mt-1">
+            We confirm table bookings and catering inquiries within 10 minutes.
+          </p>
+
+          <form id="contactForm" class="mt-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-grotta-burgundy mb-1.5">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Marco Rossi"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-grotta-gold/35 text-sm font-medium text-grotta-espresso focus:outline-none focus:border-grotta-burgundy focus:ring-2 focus:ring-grotta-burgundy/10"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-grotta-burgundy mb-1.5">Email Address</label>
+                <input
+                  type="email"
+                  required
+                  placeholder="marco@example.ca"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-grotta-gold/35 text-sm font-medium text-grotta-espresso focus:outline-none focus:border-grotta-burgundy focus:ring-2 focus:ring-grotta-burgundy/10"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-grotta-burgundy mb-1.5">Phone Number</label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="+1 (514) 555-0142"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-grotta-gold/35 text-sm font-medium text-grotta-espresso focus:outline-none focus:border-grotta-burgundy focus:ring-2 focus:ring-grotta-burgundy/10"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-grotta-burgundy mb-1.5">Inquiry Type</label>
+                <select class="w-full px-4 py-3 rounded-xl bg-white border border-grotta-gold/35 text-sm font-semibold text-grotta-espresso focus:outline-none focus:border-grotta-burgundy">
+                  <option>Fireside Table Reservation</option>
+                  <option>Large Group / Event Catering</option>
+                  <option>Custom Wood-Fired Order</option>
+                  <option>General Feedback</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-grotta-burgundy mb-1.5">Special Requests</label>
+              <textarea
+                rows="3"
+                required
+                placeholder="Tell us your preferred time, party size, or favorite toppings..."
+                class="w-full px-4 py-3 rounded-xl bg-white border border-grotta-gold/35 text-sm font-medium text-grotta-espresso focus:outline-none focus:border-grotta-burgundy focus:ring-2 focus:ring-grotta-burgundy/10"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-grotta-primary w-full sm:w-auto px-8 py-4 rounded-full text-xs font-extrabold uppercase tracking-widest text-white border border-grotta-gold/40 inline-flex items-center justify-center gap-2.5"
+            >
+              <span>Send Message & Reserve</span>
+              <i class="fa-solid fa-paper-plane text-grotta-goldBright"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER — WITH EXACT UPLOADED LOGO (Untitled design-1.webp)
+  ========================================================== -->
+  <footer class="bg-grotta-burgundyDark text-white py-12 border-t-4 border-grotta-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="Untitled design-1.webp"
+          onerror="this.src='https://placehold.co/120x120/660A0D/F2B84B?text=LG'"
+          alt="La Grotta Pizzeria Logo"
+          class="w-12 h-12 rounded-full object-cover ring-2 ring-grotta-gold shadow"
+        />
+        <div>
+          <span class="font-script text-3xl text-grotta-goldBright leading-none block">La Grotta</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-white/80">Pizzeria &bull; Canada</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-xs font-semibold text-white/80">
+        <a href="#home" class="hover:text-grotta-goldBright transition-colors">Home</a>
+        <a href="#category" class="hover:text-grotta-goldBright transition-colors">Category</a>
+        <a href="#products" class="hover:text-grotta-goldBright transition-colors">Products</a>
+        <a href="#contacts" class="hover:text-grotta-goldBright transition-colors">Contacts</a>
+      </div>
+      <p class="text-xs text-white/60">&copy; 2026 La Grotta Pizzeria. Wood-Fired with Passion.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SLIDE-OUT INTERACTIVE CART DRAWER
+  ========================================================== -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 bg-grotta-espresso/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-grotta-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-grotta-gold/30">
+    <div class="p-6 bg-grotta-burgundy text-white flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-fire-flame-curved text-grotta-goldBright text-xl"></i>
+        <div>
+          <h3 class="font-serif font-extrabold text-lg">Your Brick Oven Order</h3>
+          <p class="text-[11px] text-white/75">Freshly baked upon checkout</p>
+        </div>
+      </div>
+      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Cart items injected via JS -->
+    </div>
+
+    <div class="p-6 bg-white border-t border-grotta-gold/25 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-grotta-muted">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-bold text-grotta-espresso">$0.00</span>
+        </div>
+        <div class="flex justify-between text-grotta-muted">
+          <span>Wood-Fired Packaging & Tax</span>
+          <span id="cartTax" class="font-bold text-grotta-espresso">$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-grotta-burgundy pt-2 border-t border-grotta-gold/20">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+      </div>
+      <button id="checkoutBtn" type="button" class="btn-grotta-primary w-full py-4 rounded-full text-xs font-extrabold uppercase tracking-widest text-white">
+        Place Wood-Fired Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       NON-INTRUSIVE TOAST NOTIFICATION (Replaces alert())
+  ========================================================== -->
+  <div id="toastBox" class="fixed bottom-6 right-6 z-50 pointer-events-none transform translate-y-10 opacity-0 transition-all duration-300">
+    <div class="bg-grotta-burgundy text-white px-5 py-3.5 rounded-2xl shadow-burgundy-glow border border-grotta-gold/50 flex items-center gap-3">
+      <span class="w-7 h-7 rounded-full bg-grotta-gold text-grotta-burgundy flex items-center justify-center text-xs font-bold">
+        <i class="fa-solid fa-check"></i>
+      </span>
+      <p id="toastMessage" class="text-xs sm:text-sm font-bold">Added to your order!</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE 3D & APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------
+         1. REAL PHOTOGRAPHIC MENU & HERO PIE DATA
+      ------------------------------------------------------- */
+      const heroPies = [
+        {
+          id: 1,
+          name: 'La Grotta Special',
+          price: 18.99,
+          image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=90'
+        },
+        {
+          id: 2,
+          name: 'Canadian Maple Bacon',
+          price: 21.49,
+          image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=90'
+        },
+        {
+          id: 3,
+          name: 'Margherita Verace',
+          price: 16.49,
+          image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=90'
+        }
+      ];
+
+      const menuProducts = [
+        {
+          id: 1,
+          name: 'La Grotta Special',
+          category: 'wood-fired',
+          tag: 'Chef Signature',
+          rating: 4.9,
+          price: 18.99,
+          desc: 'San Marzano DOP tomatoes, fior di latte, artisanal pepperoni, cremini mushrooms, Gaeta olives & fresh basil.',
+          badgeColor: 'bg-grotta-burgundy text-grotta-goldBright',
+          image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 2,
+          name: 'Canadian Maple Smoked Meat',
+          category: 'canadian',
+          tag: 'Canadian Pride',
+          rating: 4.9,
+          price: 21.49,
+          desc: 'Montreal smoked brisket, aged Quebec white cheddar, caramelized onions, and a pure maple-glazed sourdough crust.',
+          badgeColor: 'bg-grotta-ember text-white',
+          image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 3,
+          name: 'Margherita Verace',
+          category: 'wood-fired',
+          tag: 'Classic 850°F',
+          rating: 4.8,
+          price: 16.49,
+          desc: 'Crushed plum tomatoes, buffalo mozzarella pearls, cold-pressed extra virgin olive oil, and sweet garden basil.',
+          badgeColor: 'bg-grotta-gold text-grotta-espresso',
+          image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 4,
+          name: 'Diavola Piccante',
+          category: 'wood-fired',
+          tag: 'Spicy Ember',
+          rating: 4.8,
+          price: 19.49,
+          desc: 'Hot Calabrese soppressata, roasted red chilies, wildflower honey drizzle, and smoked provolone.',
+          badgeColor: 'bg-grotta-burgundy text-white',
+          image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 5,
+          name: 'Truffle Funghi Bianca',
+          category: 'canadian',
+          tag: 'Gourmet White',
+          rating: 4.9,
+          price: 20.99,
+          desc: 'Roasted wild Ontario chanterelles, black truffle crema, fior di latte, thyme, and shaved 24-month Parmigiano.',
+          badgeColor: 'bg-grotta-espresso text-grotta-goldBright',
+          image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 6,
+          name: 'Grotto Ricotta Calzone',
+          category: 'calzones',
+          tag: 'Stuffed Pocket',
+          rating: 4.9,
+          price: 17.99,
+          desc: 'Folded brick-oven dough stuffed with whipped lemon ricotta, prosciutto cotto, mozzarella, and warm marinara.',
+          badgeColor: 'bg-grotta-gold text-grotta-burgundyDark',
+          image: 'https://images.unsplash.com/photo-1536964549204-cce9eab227bd?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 7,
+          name: 'Quattro Formaggi & Honey',
+          category: 'wood-fired',
+          tag: '4 Cheeses',
+          rating: 4.8,
+          price: 19.99,
+          desc: 'Gorgonzola Dolce, aged Canadian cheddar, smoked provolone, and fresh mozzarella finished with wildflower honey.',
+          badgeColor: 'bg-grotta-burgundy text-grotta-goldBright',
+          image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 8,
+          name: 'Artisanal Espresso Tiramisu',
+          category: 'drinks',
+          tag: 'House Dolce',
+          rating: 5.0,
+          price: 9.49,
+          desc: 'Espresso-soaked savoiardi layered with velvety mascarpone zabaglione and dusted with Dutch-process cocoa.',
+          badgeColor: 'bg-grotta-espresso text-grotta-goldBright',
+          image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=85'
+        },
+        {
+          id: 9,
+          name: 'Sicilian Blood Orange Spritzer',
+          category: 'drinks',
+          tag: 'Chilled Refreshment',
+          rating: 4.9,
+          price: 5.49,
+          desc: 'Sparkling Sicilian blood orange nectar over crushed ice with fresh rosemary sprig and caramelized citrus.',
+          badgeColor: 'bg-grotta-ember text-white',
+          image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=85'
+        }
+      ];
+
+      /* -------------------------------------------------------
+         2. CART STATE & RENDERING
+      ------------------------------------------------------- */
+      let cart = [
+        { id: 1, name: 'La Grotta Special', price: 18.99, qty: 1 },
+        { id: 2, name: 'Canadian Maple Smoked Meat', price: 21.49, qty: 1 }
+      ];
+
+      const cartBadge = document.getElementById('cartBadge');
+      const cartItemsList = document.getElementById('cartItemsList');
+      const cartSubtotal = document.getElementById('cartSubtotal');
+      const cartTax = document.getElementById('cartTax');
+      const cartTotal = document.getElementById('cartTotal');
+
+      function showToast(msg) {
+        const toast = document.getElementById('toastBox');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('translate-y-10', 'opacity-0');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-10', 'opacity-0');
+        }, 2800);
+      }
+
+      function renderCart() {
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartBadge.textContent = totalItems;
+
+        if (cart.length === 0) {
+          cartItemsList.innerHTML = `
+            <div class="text-center py-12 text-grotta-muted">
+              <i class="fa-solid fa-pizza-slice text-4xl text-grotta-gold mb-3"></i>
+              <p class="font-bold text-sm">Your oven peel is empty!</p>
+              <p class="text-xs mt-1">Add a signature wood-fired pizza to get started.</p>
+            </div>
+          `;
+        } else {
+          cartItemsList.innerHTML = cart.map(item => `
+            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-grotta-gold/25 shadow-sm">
+              <div>
+                <h4 class="text-sm font-extrabold text-grotta-espresso">${item.name}</h4>
+                <p class="text-xs font-bold text-grotta-burgundy mt-0.5">$${(item.price * item.qty).toFixed(2)}</p>
+              </div>
+              <div class="flex items-center gap-2 bg-grotta-cream rounded-full px-3 py-1 border border-grotta-gold/30">
+                <button type="button" onclick="updateCartQty(${item.id}, -1)" class="text-xs font-extrabold text-grotta-burgundy hover:text-grotta-ember">-</button>
+                <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+                <button type="button" onclick="updateCartQty(${item.id}, 1)" class="text-xs font-extrabold text-grotta-burgundy hover:text-grotta-ember">+</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const sub = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const tax = sub * 0.13;
+        const tot = sub + tax;
+
+        cartSubtotal.textContent = `$${sub.toFixed(2)}`;
+        cartTax.textContent = `$${tax.toFixed(2)}`;
+        cartTotal.textContent = `$${tot.toFixed(2)}`;
+      }
+
+      window.addToCart = function(product) {
+        const existing = cart.find(i => i.id === product.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+        }
+        renderCart();
+        showToast(`Added "${product.name}" to your order!`);
+      };
+
+      window.updateCartQty = function(id, delta) {
+        const idx = cart.findIndex(i => i.id === id);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        renderCart();
+      };
+
+      renderCart();
+
+      /* -------------------------------------------------------
+         3. INTERACTIVE 3D HERO TILT & PIE SWITCHER
+      ------------------------------------------------------- */
+      const heroStage = document.getElementById('hero3DStage');
+      const heroCard = document.getElementById('hero3DCard');
+
+      if (heroStage && heroCard) {
+        heroStage.addEventListener('mousemove', (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = x * 22;
+          const rotateX = -y * 22;
+          heroCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        heroStage.addEventListener('mouseleave', () => {
+          heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Hero Floating Card Quantity Stepper
+      let heroQty = 1;
+      let activeHeroPieIdx = 0;
+      const heroQtyVal = document.getElementById('heroQtyVal');
+      const heroFloatingTitle = document.getElementById('heroFloatingTitle');
+      const heroFloatingPrice = document.getElementById('heroFloatingPrice');
+
+      document.getElementById('heroQtyPlus').addEventListener('click', () => {
+        heroQty++;
+        heroQtyVal.textContent = heroQty;
+        const pie = heroPies[activeHeroPieIdx];
+        heroFloatingPrice.textContent = `$${(pie.price * heroQty).toFixed(2)}`;
+        addToCart({ id: activeHeroPieIdx + 1, name: pie.name, price: pie.price });
+      });
+
+      document.getElementById('heroQtyMinus').addEventListener('click', () => {
+        if (heroQty > 1) {
+          heroQty--;
+          heroQtyVal.textContent = heroQty;
+          const pie = heroPies[activeHeroPieIdx];
+          heroFloatingPrice.textContent = `$${(pie.price * heroQty).toFixed(2)}`;
+        }
+      });
+
+      // Switch Hero Signature Pie (Real Food Photography Swap)
+      document.querySelectorAll('.pie-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pie-pill').forEach(b => {
+            b.classList.remove('active', 'bg-grotta-burgundy', 'text-white', 'shadow');
+            b.classList.add('bg-white', 'text-grotta-espresso');
+          });
+          btn.classList.add('active', 'bg-grotta-burgundy', 'text-white', 'shadow');
+          btn.classList.remove('bg-white', 'text-grotta-espresso');
+
+          activeHeroPieIdx = Number(btn.dataset.pie);
+          const selected = heroPies[activeHeroPieIdx];
+          heroQty = 1;
+          heroQtyVal.textContent = '1';
+          heroFloatingTitle.textContent = selected.name;
+          heroFloatingPrice.textContent = `$${selected.price.toFixed(2)}`;
+
+          // Update Hero Real Food Photography
+          const heroPizzaImg = document.getElementById('heroPizzaImg');
+          const heroFloatingThumb = document.getElementById('heroFloatingThumb');
+          if (heroPizzaImg) heroPizzaImg.src = selected.image;
+          if (heroFloatingThumb) heroFloatingThumb.src = selected.image;
+
+          // Quick 3D scale pulse
+          const wrapper = document.getElementById('spinningPizzaWrapper');
+          wrapper.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          wrapper.style.transform = 'scale(1.06)';
+          setTimeout(() => { wrapper.style.transform = 'scale(1)'; }, 350);
+        });
+      });
+
+      // Manual Spin Boost Button
+      let extraRotation = 0;
+      document.getElementById('spinHeroPizzaBtn').addEventListener('click', () => {
+        extraRotation += 180;
+        const img = document.getElementById('heroPizzaImg');
+        if (img) {
+          img.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+          img.style.transform = `scale(1.1) rotate(${extraRotation}deg)`;
+        }
+      });
+
+      /* -------------------------------------------------------
+         4. RENDER PRODUCTS WITH REAL PHOTOGRAPHY & FILTERING
+      ------------------------------------------------------- */
+      const productsGrid = document.getElementById('productsGrid');
+
+      function renderProducts(filter = 'all', searchQuery = '') {
+        const filtered = menuProducts.filter(item => {
+          const matchesCat = filter === 'all' || item.category === filter;
+          const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+          return matchesCat && matchesSearch;
+        });
+
+        productsGrid.innerHTML = filtered.map(item => `
+          <article class="group rounded-3xl bg-white overflow-hidden border border-grotta-gold/25 shadow-sm hover:shadow-soft-xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+            <div>
+              <!-- Real High-Resolution Food Photograph Header -->
+              <div class="relative h-52 w-full overflow-hidden bg-grotta-cream">
+                <img
+                  src="${item.image}"
+                  onerror="this.src='https://placehold.co/700x500/660A0D/F2B84B?text=${encodeURIComponent(item.name)}'"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow ${item.badgeColor}">
+                  ${item.tag}
+                </span>
+                <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs inline-flex items-center gap-1 text-xs font-extrabold text-grotta-espresso shadow">
+                  <i class="fa-solid fa-star text-grotta-gold"></i> ${item.rating}
+                </span>
+              </div>
+
+              <div class="p-6 pb-2">
+                <h3 class="text-lg font-extrabold text-grotta-espresso group-hover:text-grotta-burgundy transition-colors">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-grotta-muted mt-2 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-4 mt-4 border-t border-grotta-gold/20 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-grotta-muted block">Freshly Prepared</span>
+                <span class="text-xl font-extrabold text-grotta-burgundy">$${item.price.toFixed(2)}</span>
+              </div>
+              <button
+                type="button"
+                onclick='addToCart(${JSON.stringify({ id: item.id, name: item.name, price: item.price })})'
+                class="btn-grotta-primary px-5 py-2.5 rounded-full text-xs font-extrabold text-white flex items-center gap-2"
+              >
+                <i class="fa-solid fa-plus text-grotta-goldBright"></i>
+                <span>Add</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderProducts();
+
+      // Filter Tab Click Handlers
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.filter-tab').forEach(t => {
+            t.classList.remove('active', 'bg-grotta-burgundy', 'text-white', 'shadow-md');
+            t.classList.add('bg-white', 'text-grotta-espresso');
+          });
+          tab.classList.add('active', 'bg-grotta-burgundy', 'text-white', 'shadow-md');
+          tab.classList.remove('bg-white', 'text-grotta-espresso');
+          renderProducts(tab.dataset.filter, document.getElementById('headerSearchInput').value);
+        });
+      });
+
+      // Category Cards Click -> Scroll to Products & Filter
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const cat = card.dataset.category;
+          const matchingTab = document.querySelector(`.filter-tab[data-filter="${cat}"]`);
+          if (matchingTab) matchingTab.click();
+          document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Live Search Input
+      document.getElementById('headerSearchInput').addEventListener('input', (e) => {
+        const activeFilter = document.querySelector('.filter-tab.active')?.dataset.filter || 'all';
+        renderProducts(activeFilter, e.target.value);
+      });
+
+      /* -------------------------------------------------------
+         5. CART DRAWER, MOBILE MENU, CONTACT FORM & SCROLL REVEAL
+      ------------------------------------------------------- */
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartOverlay = document.getElementById('cartDrawerOverlay');
+
+      function openCart() {
+        cartOverlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          cartOverlay.classList.remove('opacity-0');
+          cartDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCart() {
+        cartOverlay.classList.add('opacity-0');
+        cartDrawer.classList.add('translate-x-full');
+        setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+      }
+
+      document.getElementById('cartToggleBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartOverlay.addEventListener('click', closeCart);
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          showToast('Add a wood-fired pizza first!');
+          return;
+        }
+        cart = [];
+        renderCart();
+        closeCart();
+        showToast('Order sent to our 850°F brick oven! Ready in 18 mins.');
+      });
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Contact Form Submit
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Grazie! Your message & reservation request has been received.');
+      });
+
+      // Active Nav Link Highlight on Scroll
+      const sections = ['home', 'category', 'products', 'contacts'];
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 140;
+        sections.forEach(id => {
+          const sec = document.getElementById(id);
+          const link = document.querySelector(`.nav-link[data-nav="${id}"]`);
+          if (sec && link) {
+            const indicator = link.querySelector('.nav-indicator');
+            if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+              link.classList.add('text-grotta-burgundy', 'font-bold');
+              if (indicator) indicator.style.width = '100%';
+            } else {
+              link.classList.remove('text-grotta-burgundy', 'font-bold');
+              if (indicator) indicator.style.width = '0%';
+            }
+          }
+        });
+      });
+
+      // IntersectionObserver for Smooth Scroll Reveals
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
